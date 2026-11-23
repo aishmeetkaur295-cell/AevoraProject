@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEVORA | Needy Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #F3F8F4;
+            font-family: 'DM Sans', sans-serif;
+            color: #203B30;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(110deg, #173F35, #245B49, #39765B);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(23, 63, 53, 0.16);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white !important;
+            font-family: 'Manrope', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-text small {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            color: #DCEBE2;
+        }
+
+        .logout-btn {
+            background: #F3F8F4;
+            color: #245B49;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 22px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #DCEBE2;
+            color: #173F35;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding-top: 48px;
+            padding-bottom: 35px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .welcome h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            color: #173F35;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #788A7E;
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        .dashboard-tag {
+            display: inline-block;
+            background: #DCEBE2;
+            color: #245B49;
+            padding: 7px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-card {
+            height: 100%;
+            background: #FFFFFF;
+            border: 1px solid #E0EBE3;
+            border-radius: 22px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(23, 63, 53, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 35px rgba(23, 63, 53, 0.12);
+            border-color: #B8D3C2;
+        }
+
+        .icon-box {
+            width: 76px;
+            height: 76px;
+            border-radius: 22px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 31px;
+            color: #245B49;
+            background: #E7F1E9;
+            transition: 0.3s ease;
+        }
+
+        .dashboard-card:hover .icon-box {
+            background: #245B49;
+            color: white;
+            transform: rotate(-5deg);
+        }
+
+        .dashboard-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #173F35;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            font-size: 14px;
+            color: #788A7E;
+            min-height: 42px;
+            margin-bottom: 20px;
+        }
+
+        .btn-custom {
+            display: inline-block;
+            min-width: 135px;
+            padding: 10px 22px;
+            border-radius: 30px;
+            background: #245B49;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background: #173F35;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(23, 63, 53, 0.18);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            background: #E7F1E9;
+            border-top: 1px solid #DCEBE2;
+            text-align: center;
+            padding: 19px 10px;
+            color: #527263;
+        }
+
+        footer h6 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        footer p {
+            font-size: 12px;
+            margin: 5px 0 0;
+            color: #788A7E;
+        }
+
+        footer i {
+            color: #39765B;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome h1 {
+                font-size: 28px;
+            }
+
+            .main-content {
+                padding-top: 35px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 21px;
+            }
+
+            .brand-icon {
+                width: 39px;
+                height: 39px;
+            }
+
+            .logout-btn {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                <span class="brand-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </span>
+
+                <span class="brand-text">
+                    AEVORA
+                    <small>CARE • SHARE • SUPPORT</small>
+                </span>
+            </a>
+
+            <a href="index.html" class="btn logout-btn" onclick="dologout(); return false;">
+                <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>
+                Logout
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="container">
+
+            <!-- Welcome Section -->
+            <div class="welcome">
+
+                <span class="dashboard-tag">
+                    <i class="fa-solid fa-leaf me-1"></i>
+                    NEEDY USER PANEL
+                </span>
+
+                <h1>Welcome! <i class="fa-solid fa-hand-sparkles"></i></h1>
+
+                <p>Find Medicines, Medical Equipment & NGOs Easily</p>
+
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="row g-4 justify-content-center">
+
+                <!-- Profile -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                            <i class="fa-solid fa-user-pen"></i>
+                        </div>
+
+                        <h3>My Profile</h3>
+
+                        <p>View and update your personal details.</p>
+
+                        <a href="needy-profile.html" class="btn-custom">
+                            View Profile <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Medicine Finder -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                           <i class="fa-solid fa-pills"></i>
+                        </div>
+
+                        <h3>Medicine Finder</h3>
+
+                        <p>Search for available medicines.</p>
+
+                        <a href="medFinder.html" class="btn-custom">
+                            Find Medicines <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Equipment Finder -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                            <i class="fa-solid fa-wheelchair"></i>
+                        </div>
+
+                        <h3>Equipment Finder</h3>
+
+                        <p>Find the medical equipment you need.</p>
+
+                        <a href="equipment-Finder.html" class="btn-custom">
+                            Find Equipments <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- NGO Finder -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                            <i class="fa-solid fa-hands-holding-circle"></i>
+                        </div>
+
+                        <h3>NGO Finder</h3>
+
+                        <p>Discover NGOs that can help you.</p>
+
+                        <a href="ngo-finder.html" class="btn-custom">
+                            Find NGOs <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h6>AEVORA <i class="fa-solid fa-heart"></i> CARE • SHARE • SUPPORT</h6>
+        <p>Healthcare Management System © 2026. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function dologout() {
+            localStorage.removeItem("activeuser");
+            location.href = "/index.html";
+        }
+    </script>
+
+</body>
+</html>

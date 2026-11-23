@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en" ng-app="mouduleKuch" ng-controller="controllerKuch" ng-init="doShowAll()">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVORA | Donors Control Panel</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- AngularJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+
+    <script>
+        let myModule = angular.module("mouduleKuch", []);
+
+        let myController = myModule.controller("controllerKuch", function ($scope, $http) {
+
+            $scope.doShowAll = function () {
+                let url = "/fetch-all";
+
+                $http.get(url).then(function (resp) {
+                    $scope.jsonArray = resp.data;
+                }, function (err) {
+                    alert("Unable to fetch donor records.");
+                });
+            };
+
+        });
+    </script>
+
+    <style>
+        :root {
+            --forest: #173F35;
+            --green: #245B49;
+            --medium: #39765B;
+            --sage: #DCEBE2;
+            --mint: #F3F8F4;
+            --dark: #203B30;
+            --muted: #788A7E;
+            --border: #E0EBE3;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--mint);
+            color: var(--dark);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* Navbar */
+
+        .main-navbar {
+            background: var(--forest);
+            padding: 17px 5%;
+            box-shadow: 0 5px 20px rgba(23, 63, 53, 0.12);
+        }
+
+        .brand {
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .brand i {
+            color: #B9D9C4;
+            margin-right: 9px;
+        }
+
+        .admin-label {
+            color: #DCEBE2;
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.12);
+            padding: 9px 17px;
+            border-radius: 30px;
+        }
+
+        /* Main section */
+
+        .main-container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 42px 4%;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .heading-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--forest);
+            margin-bottom: 7px;
+        }
+
+        .heading-text p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .fetch-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 23px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .fetch-btn:hover {
+            background: var(--forest);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(23, 63, 53, 0.18);
+        }
+
+        /* Table card */
+
+        .table-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(32, 59, 48, 0.05);
+        }
+
+        .table-top {
+            padding: 21px 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .table-top h5 {
+            color: var(--forest);
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .table-top h5 i {
+            margin-right: 9px;
+            color: var(--medium);
+        }
+
+        .record-label {
+            color: var(--green);
+            background: var(--sage);
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .table-responsive {
+            padding: 5px 18px 18px;
+        }
+
+        .donor-table {
+            min-width: 950px;
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .donor-table thead th {
+            background: var(--mint);
+            color: var(--forest);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 17px 14px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .donor-table tbody td {
+            color: #52675B;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 16px 14px;
+            border-bottom: 1px solid #EDF2EE;
+        }
+
+        .donor-table tbody tr:hover {
+            background: #F7FAF7;
+        }
+
+        .serial-number {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .email-text {
+            color: var(--forest);
+            font-weight: 700;
+        }
+
+        /* Image preview */
+
+        .donor-image {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid var(--sage);
+            padding: 2px;
+            background: white;
+            transition: 0.25s;
+        }
+
+        .donor-image:hover {
+            transform: scale(1.12);
+            border-color: var(--medium);
+        }
+
+        .image-placeholder {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: var(--sage);
+            color: var(--green);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
+        }
+
+        /* Empty state */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 38px;
+            color: #A9C8B2;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h5 {
+            color: var(--forest);
+            font-weight: 800;
+        }
+
+        /* Footer */
+
+        .page-footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px 10px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 28px 4%;
+            }
+
+            .heading-text h1 {
+                font-size: 28px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+            }
+
+            .fetch-btn {
+                width: 100%;
+            }
+
+            .table-top {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar main-navbar">
+        <div class="container-fluid">
+            <span class="brand">
+                <i class="fa-solid fa-leaf"></i> AVORA
+            </span>
+
+            <span class="admin-label">
+                <i class="fa-solid fa-shield-halved me-2"></i>
+                Admin Panel
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <div class="heading-text">
+                <h1>Donors Control Panel</h1>
+                <p>Manage and view all registered donor information.</p>
+            </div>
+
+            <button type="button" class="btn fetch-btn" ng-click="doShowAll()">
+                <i class="fa-solid fa-rotate me-2"></i>
+                Fetch Donors
+            </button>
+
+        </div>
+
+        <!-- Donor Table -->
+        <div class="table-card">
+
+            <div class="table-top">
+
+                <h5>
+                    <i class="fa-solid fa-users"></i>
+                    Registered Donors
+                </h5>
+
+                <span class="record-label">
+                    <i class="fa-solid fa-database me-1"></i>
+                    {{jsonArray.length || 0}} Records
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table donor-table">
+
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Email ID</th>
+                            <th>Donor Name</th>
+                            <th>Mobile</th>
+                            <th>Address</th>
+                            <th>City</th>
+                            <th>Aadhaar Card</th>
+                            <th>Profile Picture</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr ng-repeat="obj in jsonArray">
+
+                            <td class="serial-number">{{$index + 1}}</td>
+
+                            <td class="email-text">{{obj.email}}</td>
+
+                            <td>{{obj.dname}}</td>
+
+                            <td>{{obj.mobile}}</td>
+
+                            <td>{{obj.address}}</td>
+
+                            <td>{{obj.city}}</td>
+
+                            <td>
+                                <img ng-if="obj.acardpath"
+                                     ng-src="{{obj.acardpath}}"
+                                     class="donor-image"
+                                     alt="Aadhaar Card">
+
+                                <span ng-if="!obj.acardpath" class="image-placeholder">
+                                    <i class="fa-regular fa-image"></i>
+                                </span>
+                            </td>
+
+                            <td>
+                                <img ng-if="obj.picpath"
+                                     ng-src="{{obj.picpath}}"
+                                     class="donor-image"
+                                     alt="Profile Picture">
+
+                                <span ng-if="!obj.picpath" class="image-placeholder">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr ng-if="jsonArray && jsonArray.length === 0">
+                            <td colspan="8">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-users-slash"></i>
+                                    <h5>No Donors Found</h5>
+                                    <p>There are currently no registered donor records.</p>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        © 2026 AVORA. Care • Share • Grow.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

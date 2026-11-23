@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+<html lang="en" ng-app="moduleKush">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEVORA | Donor Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #F3F8F4;
+           font-family: Arial, Helvetica, sans-serif;
+            color: #203B30;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(110deg, #173F35, #245B49, #39765B);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(23, 63, 53, 0.16);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white !important;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .brand-subtitle {
+            display: block;
+           font-family: Arial, Helvetica, sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            color: #DCEBE2;
+        }
+
+        .logout-btn {
+            background: #F3F8F4;
+            color: #245B49;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 22px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #DCEBE2;
+            color: #173F35;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 48px 0 40px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            background: #DCEBE2;
+            color: #245B49;
+            padding: 7px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .welcome h1 {
+           font-family: Arial, Helvetica, sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            color: #173F35;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #788A7E;
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        /* Dashboard Cards - Same as Needy Dashboard */
+        .dashboard-card {
+            height: 100%;
+            background: #FFFFFF;
+            border: 1px solid #E0EBE3;
+            border-radius: 22px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(23, 63, 53, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 35px rgba(23, 63, 53, 0.12);
+            border-color: #B8D3C2;
+        }
+
+        .icon-box {
+            width: 76px;
+            height: 76px;
+            border-radius: 22px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 31px;
+            color: #245B49;
+            background: #E7F1E9;
+            transition: 0.3s ease;
+        }
+
+        .dashboard-card:hover .icon-box {
+            background: #245B49;
+            color: white;
+            transform: rotate(-5deg);
+        }
+
+        .dashboard-card h3 {
+           font-family: Arial, Helvetica, sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #173F35;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            font-size: 14px;
+            color: #788A7E;
+            min-height: 42px;
+            margin-bottom: 20px;
+        }
+
+        .btn-custom {
+            display: inline-block;
+            min-width: 135px;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 30px;
+            background: #245B49;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background: #173F35;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(23, 63, 53, 0.18);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            background: #E7F1E9;
+            border-top: 1px solid #DCEBE2;
+            text-align: center;
+            padding: 19px 10px;
+            color: #527263;
+        }
+
+        footer h6 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        footer p {
+            font-size: 12px;
+            margin: 5px 0 0;
+            color: #788A7E;
+        }
+
+        footer i {
+            color: #39765B;
+        }
+
+        /* Modal Styling */
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(23, 63, 53, 0.15);
+        }
+
+        .modal-header {
+            background: #E7F1E9;
+            border-bottom: 1px solid #DCEBE2;
+            padding: 18px 22px;
+        }
+
+        .modal-title {
+            color: #173F35;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 800;
+        }
+
+        .modal-title i {
+            color: #39765B;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-label {
+            color: #245B49;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .form-control {
+            border: 1px solid #DCEBE2;
+            border-radius: 10px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus {
+            border-color: #39765B;
+            box-shadow: 0 0 0 3px rgba(57, 118, 91, 0.12);
+        }
+
+        .input-group-text {
+            background: #E7F1E9;
+            color: #39765B;
+            border-color: #DCEBE2;
+        }
+
+        .fetch-btn,
+        .update-btn {
+            background: #245B49;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .fetch-btn:hover,
+        .update-btn:hover {
+            background: #173F35;
+            color: white;
+        }
+
+        .table-responsive {
+            margin-top: 25px;
+        }
+
+        .table thead th {
+            background: #E7F1E9;
+            color: #245B49;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            color: #527263;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .delete-btn {
+            background: #FCEEEE;
+            color: #B94A48;
+            border: none;
+            border-radius: 9px;
+            padding: 7px 11px;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #B94A48;
+            color: white;
+        }
+
+        .settings-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 19px;
+            background: #E7F1E9;
+            color: #245B49;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin: 0 auto 15px;
+        }
+
+        .modal-description {
+            color: #788A7E;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome h1 {
+                font-size: 28px;
+            }
+
+            .main-content {
+                padding-top: 35px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 21px;
+            }
+
+            .brand-icon {
+                width: 39px;
+                height: 39px;
+            }
+
+            .logout-btn {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .modal-body {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body ng-controller="controllerKush">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                <span class="brand-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </span>
+
+                <span>
+                    AEVORA
+                    <span class="brand-subtitle">CARE • SHARE • SUPPORT</span>
+                </span>
+            </a>
+
+            <button class="logout-btn" type="button" onclick="dologout()">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                Logout
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+        <div class="container">
+
+            <div class="welcome">
+
+                <span class="welcome-tag">
+                    <i class="fa-solid fa-leaf me-1"></i>
+                    DONOR PANEL
+                </span>
+
+                <h1>Welcome to Your Dashboard</h1>
+
+                <p>Manage your profile, donations and account settings from one place.</p>
+
+            </div>
+
+            <!-- Six Dashboard Cards -->
+            <div class="row g-4">
+
+                <!-- Profile -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                            <i class="fa-solid fa-user-pen"></i>
+                        </div>
+
+                        <h3>My Profile</h3>
+
+                        <p>View and manage your personal profile details.</p>
+
+                        <a href="donor-profile.html" class="btn-custom">
+                            Open Profile <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Avail Medicine -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                            <i class="fa-solid fa-prescription-bottle-medical"></i>
+                        </div>
+
+                        <h3>Avail Medicine</h3>
+
+                        <p>Share medicines with people who need them.</p>
+
+                        <a href="availmed.html" class="btn-custom">
+                            Add Medicine <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Avail Equipment -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                            <i class="fa-solid fa-wheelchair"></i>
+                        </div>
+
+                        <h3>Avail Equipment</h3>
+
+                        <p>Make medical equipment available to others.</p>
+
+                        <a href="AvailEquip.html" class="btn-custom">
+                            Add Equipment <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Medicine Manager -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                           <i class="fa-solid fa-pills"></i>
+                        </div>
+
+                        <h3>Medicine Manager</h3>
+
+                        <p>View and manage your listed medicines.</p>
+
+                        <button class="btn-custom"
+                            type="button"
+                            data-bs-toggle="modal"
+                            data-bs-target="#MedManagerModal">
+                            Manage Medicines <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Equipment Manager -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+
+                        <h3>Equipment Manager</h3>
+
+                        <p>Manage your listed medical equipment.</p>
+
+                        <button class="btn-custom"
+                            type="button"
+                            data-bs-toggle="modal"
+                            data-bs-target="#EqpManagerModal">
+                            Manage Equipment <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Account Settings -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+
+                        <div class="icon-box">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+
+                        <h3>Account Settings</h3>
+
+                        <p>Update your password and account details.</p>
+
+                        <button class="btn-custom"
+                            type="button"
+                            data-bs-toggle="modal"
+                            data-bs-target="#SettingsModal">
+                            Open Settings <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h6>AEVORA <i class="fa-solid fa-heart"></i> CARE • SHARE • SUPPORT</h6>
+        <p>© 2026 AEVORA. Made with care for a better tomorrow.</p>
+    </footer>
+
+    <!-- Medicine Manager Modal -->
+    <div class="modal fade" id="MedManagerModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-pills me-2"></i>
+                        Medicine Manager
+                    </h5>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row align-items-end g-3">
+
+                        <div class="col-md-7">
+                            <label class="form-label">Donor Email Address</label>
+
+                            <input type="email"
+                                class="form-control"
+                                id="exampleInputEmail"
+                                placeholder="Enter email address">
+                        </div>
+
+                        <div class="col-md-3">
+                            <button class="fetch-btn w-100"
+                                type="button"
+                                ng-click="doShowMed()">
+                                <i class="fa-solid fa-magnifying-glass me-1"></i>
+                                Get Data
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+
+                            <thead>
+                                <tr>
+                                    <th>Sr.No</th>
+                                    <th>Medicine</th>
+                                    <th>Type</th>
+                                    <th>Expiry Date</th>
+                                    <th>Quantity</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr ng-repeat="obj in jsonArray">
+                                    <td>{{$index+1}}</td>
+                                    <td>{{obj.medname}}</td>
+                                    <td>{{obj.pack}}</td>
+                                    <td>{{obj.expdate}}</td>
+                                    <td>{{obj.qty}}</td>
+                                    <td>
+                                        <button class="delete-btn"
+                                            ng-click="doDeleteMed(obj.rid)"
+                                            title="Delete">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Equipment Manager Modal -->
+    <div class="modal fade" id="EqpManagerModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-screwdriver-wrench me-2"></i>
+                        Equipment Manager
+                    </h5>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row align-items-end g-3">
+
+                        <div class="col-md-7">
+                            <label class="form-label">Donor Email Address</label>
+
+                            <input type="email"
+                                class="form-control"
+                                id="exampleInputEmailEqp"
+                                placeholder="Enter email address">
+                        </div>
+
+                        <div class="col-md-3">
+                            <button class="fetch-btn w-100"
+                                type="button"
+                                ng-click="doShowEqp()">
+                                <i class="fa-solid fa-magnifying-glass me-1"></i>
+                                Get Data
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+
+                            <thead>
+                                <tr>
+                                    <th>Sr.No</th>
+                                    <th>Equipment</th>
+                                    <th>Condition</th>
+                                    <th>Type</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr ng-repeat="obj in jsonArray">
+                                    <td>{{$index+1}}</td>
+                                    <td>{{obj.equipment}}</td>
+                                    <td>{{obj.conditionn}}</td>
+                                    <td>{{obj.typee}}</td>
+                                    <td>
+                                        <button class="delete-btn"
+                                            ng-click="doDeleteEqp(obj.rid)"
+                                            title="Delete">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="SettingsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered" style="max-width:450px;">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-sliders me-2"></i>
+                        Account Settings
+                    </h5>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-4">
+
+                    <div class="settings-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <p class="modal-description">
+                        Keep your account secure by updating your password.
+                    </p>
+
+                    <label class="form-label">Email ID</label>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+
+                        <input type="email"
+                            class="form-control"
+                            id="txtEmail"
+                            placeholder="Enter email">
+                    </div>
+
+                    <label class="form-label">Existing Password</label>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+
+                        <input type="password"
+                            class="form-control"
+                            id="txtPwd1"
+                            placeholder="Enter existing password">
+                    </div>
+
+                    <label class="form-label">New Password</label>
+
+                    <div class="input-group mb-4">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-key"></i>
+                        </span>
+
+                        <input type="password"
+                            class="form-control"
+                            id="txtPwd2"
+                            placeholder="Enter new password">
+                    </div>
+
+                    <div class="text-center">
+                        <button type="button"
+                            class="update-btn"
+                            ng-click="doUpdate()">
+                            <i class="fa-solid fa-rotate me-2"></i>
+                            Update Password
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+
+    <!-- AngularJS Controller -->
+    <script>
+
+        let myModule = angular.module("moduleKush", []);
+
+        myModule.controller("controllerKush", function ($scope, $http) {
+
+            // MEDICINE MANAGER
+
+            $scope.doShowMed = function () {
+
+                let email = document.getElementById("exampleInputEmail").value;
+
+                if (!email) {
+                    alert("Please enter email address");
+                    return;
+                }
+
+                let url = "/do-show-med?emailKuch=" + encodeURIComponent(email);
+
+                $http.get(url).then(function (resp) {
+
+                    $scope.jsonArray = resp.data;
+
+                }, function (err) {
+
+                    alert(err.data || "Unable to fetch medicine data");
+
+                });
+
+            };
+
+
+            $scope.doDeleteMed = function (rid) {
+
+                let url = "/do-delete-med?rid=" + encodeURIComponent(rid);
+
+                $http.get(url).then(function (resp) {
+
+                    alert(resp.data);
+                    $scope.doShowMed();
+
+                }, function (err) {
+
+                    alert(err.data || "Unable to delete medicine");
+
+                });
+
+            };
+
+
+            // EQUIPMENT MANAGER
+
+            $scope.doShowEqp = function () {
+
+                let email = document.getElementById("exampleInputEmailEqp").value;
+
+                if (!email) {
+                    alert("Please enter email address");
+                    return;
+                }
+
+                let url = "/do-show-eqp?emailKuch=" + encodeURIComponent(email);
+
+                $http.get(url).then(function (resp) {
+
+                    $scope.jsonArray = resp.data;
+
+                }, function (err) {
+
+                    alert(err.data || "Unable to fetch equipment data");
+
+                });
+
+            };
+
+
+            $scope.doDeleteEqp = function (rid) {
+
+                let url = "/do-delete-eqp?rid=" + encodeURIComponent(rid);
+
+                $http.get(url).then(function (resp) {
+
+                    alert(resp.data);
+                    $scope.doShowEqp();
+
+                }, function (err) {
+
+                    alert(err.data || "Unable to delete equipment");
+
+                });
+
+            };
+
+
+            // UPDATE PASSWORD
+
+            $scope.doUpdate = function () {
+
+                let email = document.getElementById("txtEmail").value;
+                let oldPwd = document.getElementById("txtPwd1").value;
+                let newPwd = document.getElementById("txtPwd2").value;
+
+                if (!email || !oldPwd || !newPwd) {
+                    alert("Please fill all the fields");
+                    return;
+                }
+
+                let url = "/update-password?email=" + encodeURIComponent(email) +
+                    "&oldPwd=" + encodeURIComponent(oldPwd) +
+                    "&newPwd=" + encodeURIComponent(newPwd);
+
+                $http.get(url).then(function (resp) {
+
+                    alert(resp.data);
+
+                    document.getElementById("txtPwd1").value = "";
+                    document.getElementById("txtPwd2").value = "";
+
+                }, function (err) {
+
+                    alert(err.data || "Unable to update password");
+
+                });
+
+            };
+
+        });
+
+
+        // LOGOUT
+
+        function dologout() {
+
+            localStorage.removeItem("activeuser");
+            location.href = "/index.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

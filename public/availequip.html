@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AVORA | Avail Equipment</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --forest: #173F35;
+            --green: #245B49;
+            --medium: #39765B;
+            --sage: #DCEBE2;
+            --mint: #F3F8F4;
+            --dark: #203B30;
+            --muted: #788A7E;
+            --border: #E0EBE3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--mint);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+        }
+
+        /* NAVBAR */
+
+        .avora-navbar {
+            background: var(--forest);
+            padding: 14px 0;
+            box-shadow: 0 4px 18px rgba(23, 63, 53, 0.12);
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .brand-name:hover {
+            color: white;
+        }
+
+        .brand-tagline {
+            display: block;
+            color: #DCEBE2;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: -4px;
+        }
+
+        .back-btn {
+            background: white;
+            color: var(--forest);
+            padding: 9px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--sage);
+            color: var(--forest);
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .equipment-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 23px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(23, 63, 53, 0.07);
+        }
+
+        .form-heading {
+            background: var(--forest);
+            padding: 27px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .heading-icon {
+            width: 54px;
+            height: 54px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 23px;
+            color: #DCEBE2;
+        }
+
+        .form-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .form-heading p {
+            color: #DCEBE2;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .form-content {
+            padding: 30px 35px;
+        }
+
+        .section-heading {
+            color: var(--forest);
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .section-heading i {
+            color: var(--medium);
+        }
+
+        .form-label {
+            color: var(--dark);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-label i {
+            color: var(--medium);
+            margin-right: 6px;
+        }
+
+        .form-control,
+        .form-select {
+            background: #FAFCFA;
+            border: 1px solid var(--border);
+            color: var(--dark);
+            border-radius: 11px;
+            padding: 12px 14px;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: white;
+            border-color: var(--medium);
+            box-shadow: 0 0 0 3px rgba(57, 118, 91, 0.12);
+            color: var(--dark);
+        }
+
+        .form-control::placeholder {
+            color: #A0ADA4;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        .form-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 26px 0;
+            opacity: 1;
+        }
+
+        /* DONATION / SALE */
+
+        .mode-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 11px;
+        }
+
+        .mode-option {
+            flex: 1;
+        }
+
+        .mode-option .btn {
+            width: 100%;
+            padding: 13px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px !important;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--green);
+            background: var(--mint);
+            transition: 0.25s;
+        }
+
+        .mode-option .btn i {
+            margin-right: 7px;
+        }
+
+        #Donation:checked + label {
+            background: var(--forest);
+            color: white;
+            border-color: var(--forest);
+        }
+
+        #ForSale:checked + label {
+            background: var(--medium);
+            color: white;
+            border-color: var(--medium);
+        }
+
+        .amount-box {
+            background: var(--mint);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 15px;
+            height: 100%;
+        }
+
+        /* IMAGE UPLOAD */
+
+        .upload-box {
+            background: var(--mint);
+            border: 1px dashed #AFC9B8;
+            border-radius: 15px;
+            padding: 17px;
+            height: 100%;
+        }
+
+        .upload-title {
+            color: var(--forest);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .upload-title i {
+            color: var(--medium);
+            margin-right: 7px;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-width: 220px;
+            height: 165px;
+            object-fit: contain;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn {
+            background: var(--forest);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 13px 45px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(23, 63, 53, 0.16);
+        }
+
+        .submit-btn:hover {
+            background: var(--medium);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(23, 63, 53, 0.2);
+        }
+
+        .submit-btn i {
+            margin-right: 8px;
+        }
+
+        /* FOOTER */
+
+        .avora-footer {
+            background: var(--forest);
+            color: #DCEBE2;
+            text-align: center;
+            padding: 17px;
+            font-size: 12px;
+        }
+
+        .avora-footer i {
+            color: #B9D6C3;
+            margin-right: 5px;
+        }
+
+        @media(max-width: 576px) {
+            .form-content {
+                padding: 22px 17px;
+            }
+
+            .form-heading h2 {
+                font-size: 25px;
+            }
+
+            .main-container {
+                margin: 25px auto;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+        function showPreview(fileCtrl, ImgId) {
+            const file = fileCtrl.files[0];
+
+            if (file) {
+                document.getElementById(ImgId).src =
+                    URL.createObjectURL(file);
+            }
+        }
+
+        function changeMode() {
+
+            if (document.getElementById("Donation").checked) {
+
+                document.getElementById("amountDiv").style.display = "none";
+                document.getElementById("donationPicDiv").style.display = "block";
+                document.getElementById("salePicDiv").style.display = "none";
+
+                document.getElementById("txtAmount").value = 0;
+                document.getElementById("txtAmount").required = false;
+
+            } else {
+
+                document.getElementById("amountDiv").style.display = "block";
+                document.getElementById("donationPicDiv").style.display = "none";
+                document.getElementById("salePicDiv").style.display = "block";
+
+                document.getElementById("txtAmount").required = true;
+            }
+        }
+
+        window.onload = function () {
+            document.getElementById("Donation").checked = true;
+            changeMode();
+        };
+    </script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="avora-navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a href="#" class="brand-name">
+                AVORA
+                <span class="brand-tagline">CARE • SHARE • SUPPORT</span>
+            </a>
+
+            <a href="ngo-dash.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left me-2"></i>
+                Dashboard
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- MAIN FORM -->
+    <div class="main-container">
+
+        <div class="equipment-card">
+
+            <!-- HEADER -->
+            <div class="form-heading">
+
+                <div class="heading-icon">
+                    <i class="fa-solid fa-wheelchair"></i>
+                </div>
+
+                <h2>Avail Equipment</h2>
+
+                <p>Share medical equipment and make a difference in someone's life.</p>
+
+            </div>
+
+
+            <!-- FORM CONTENT -->
+            <div class="form-content">
+
+                <form action="/availequipment"
+                      enctype="multipart/form-data"
+                      method="post">
+
+                    <!-- PERSONAL INFORMATION -->
+                    <div class="section-heading">
+                        <i class="fa-solid fa-user-circle"></i>
+                        Donor Information
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-12">
+
+                            <label for="txtEmail" class="form-label">
+                                <i class="fa-solid fa-envelope"></i>
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   id="txtEmail"
+                                   name="txtEmail"
+                                   placeholder="Enter your email address">
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="form-divider">
+
+
+                    <!-- EQUIPMENT DETAILS -->
+                    <div class="section-heading">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        Equipment Information
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label for="txtEquipment" class="form-label">
+                                <i class="fa-solid fa-wheelchair"></i>
+                                Medical Equipment
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="txtEquipment"
+                                   name="txtEquipment"
+                                   list="equipList"
+                                   placeholder="Select or type equipment">
+
+                            <datalist id="equipList">
+                                <option value="Wheelchair">
+                                <option value="Walker">
+                                <option value="Crutches">
+                                <option value="Hospital Bed">
+                                <option value="Oxygen Cylinder">
+                                <option value="Oxygen Concentrator">
+                                <option value="Nebulizer">
+                                <option value="BP Monitor">
+                                <option value="Glucometer">
+                                <option value="Stretcher">
+                                <option value="Commode Chair">
+                                <option value="Hearing Aid">
+                                <option value="Suction Machine">
+                                <option value="CPAP Machine">
+                                <option value="Patient Lift">
+                            </datalist>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <label for="txtCondition" class="form-label">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                Equipment Condition
+                            </label>
+
+                            <select class="form-select"
+                                    id="txtCondition"
+                                    name="txtCondition"
+                                    required>
+
+                                <option value="">Select Condition</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Average">Average</option>
+                                <option value="Needs Repair">Needs Repair</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="form-divider">
+
+
+                    <!-- AVAILABILITY MODE -->
+                    <div class="section-heading">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        Availability Type
+                    </div>
+
+                    <div class="row g-3 align-items-stretch">
+
+                        <div class="col-md-8">
+
+                            <div class="mode-label">
+                                Choose how you want to share your equipment
+                            </div>
+
+                            <div class="btn-group w-100" role="group">
+
+                                <div class="mode-option">
+
+                                    <input type="radio"
+                                           class="btn-check"
+                                           name="availmethod"
+                                           id="Donation"
+                                           value="Donation"
+                                           onclick="changeMode()"
+                                           checked>
+
+                                    <label class="btn" for="Donation">
+                                        <i class="fa-solid fa-gift"></i>
+                                        Donation
+                                    </label>
+
+                                </div>
+
+                                <div class="mode-option ms-2">
+
+                                    <input type="radio"
+                                           class="btn-check"
+                                           name="availmethod"
+                                           id="ForSale"
+                                           value="For Sale"
+                                           onclick="changeMode()">
+
+                                    <label class="btn" for="ForSale">
+                                        <i class="fa-solid fa-tag"></i>
+                                        For Sale
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4" id="amountDiv">
+
+                            <div class="amount-box">
+
+                                <label class="form-label" for="txtAmount">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                                    Amount
+                                </label>
+
+                                <input type="number"
+                                       class="form-control"
+                                       id="txtAmount"
+                                       name="txtAmount"
+                                       value="0"
+                                       min="0">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="form-divider">
+
+
+                    <!-- EQUIPMENT PICTURES -->
+                    <div class="section-heading">
+                        <i class="fa-solid fa-images"></i>
+                        Equipment Pictures
+                    </div>
+
+                    <div class="row g-3">
+
+                        <!-- DONATION IMAGE -->
+                        <div class="col-md-6" id="donationPicDiv">
+
+                            <div class="upload-box">
+
+                                <div class="upload-title">
+                                    <i class="fa-solid fa-gift"></i>
+                                    Donation Picture
+                                </div>
+
+                                <input type="file"
+                                       class="form-control"
+                                       name="donpic"
+                                       id="donPic"
+                                       accept="image/*"
+                                       onchange="showPreview(this,'prev1')">
+
+                                <div class="text-center">
+                                    <img id="prev1"
+                                         width="220"
+                                         height="165"
+                                         class="preview-image"
+                                         alt="Donation Preview">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SALE IMAGE -->
+                        <div class="col-md-6" id="salePicDiv">
+
+                            <div class="upload-box">
+
+                                <div class="upload-title">
+                                    <i class="fa-solid fa-tag"></i>
+                                    For Sale Picture
+                                </div>
+
+                                <input type="file"
+                                       class="form-control"
+                                       name="salpic"
+                                       id="salePic"
+                                       accept="image/*"
+                                       onchange="showPreview(this,'prev2')">
+
+                                <div class="text-center">
+                                    <img id="prev2"
+                                         width="220"
+                                         height="165"
+                                         class="preview-image"
+                                         alt="Sale Preview">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="form-divider">
+
+
+                    <!-- OTHER INFORMATION -->
+                    <div class="section-heading">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Additional Information
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="txtarea" class="form-label">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Other Information
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="txtarea"
+                                  name="txtarea"
+                                  rows="4"
+                                  placeholder="Write any additional details about the equipment..."></textarea>
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+                    <div class="text-center mt-4">
+
+                        <button type="submit"
+                                formaction="/availequipment"
+                                class="submit-btn">
+
+                            <i class="fa-solid fa-heart"></i>
+                            Avail Equipment
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="avora-footer">
+        <i class="fa-solid fa-heart"></i>
+        Together, we care. Together, we share.
+        © AVORA
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVORA | Care • Share • Grow</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+    --dark: #173F35;
+    --green: #245B49;
+    --medium: #39765B;
+    --sage: #A9C8B4;
+    --light: #DCEBE2;
+    --bg: #F3F8F4;
+    --text: #203B30;
+    --muted: #788A7E;
+    --border: #E0EBE3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+h1,h2,h3,h4 {font-family: Arial, Helvetica, sans-serif; }
+a { text-decoration: none; }
+
+/* NAVBAR */
+
+.avora-navbar {
+    background: var(--light);
+    padding: 14px 5%;
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(23,63,53,.08);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dark);
+}
+
+.brand i { font-size: 34px; }
+
+.brand h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.nav-links a:hover { color: var(--medium); }
+
+.auth-buttons { display: flex; gap: 10px; }
+
+.login-btn, .signup-btn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.login-btn {
+    background: transparent;
+    border: 1px solid var(--dark);
+    color: var(--dark);
+}
+
+.signup-btn {
+    background: var(--dark);
+    border: 1px solid var(--dark);
+    color: white;
+}
+
+.login-btn:hover { background: var(--sage); }
+.signup-btn:hover { background: var(--medium); color: white; }
+
+.menu-toggle {
+    display: none;
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 13px;
+}
+
+/* IMAGE ONLY CAROUSEL */
+
+#avoraCarousel {
+    width: 94%;
+    margin: 28px auto 50px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(23,63,53,.12);
+}
+
+#avoraCarousel .carousel-inner,
+#avoraCarousel .carousel-item {
+    width: 100%;
+}
+
+#avoraCarousel {
+    width: 94%;
+    margin: 28px auto 50px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+#avoraCarousel .carousel-item img {
+    display: block;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
+}
+/* COMMON SECTIONS */
+
+.section { padding: 60px 2%; }
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    color: var(--dark);
+    font-size: 34px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.heading-line {
+    width: 55px;
+    height: 3px;
+    background: var(--medium);
+    border-radius: 10px;
+    margin: 13px auto;
+}
+
+.section-tag {
+    color: var(--medium);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* SERVICES */
+
+.services-section { background: var(--bg); }
+
+.service-card {
+    height: 100%;
+    background: white;
+    padding: 28px 22px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(23,63,53,.09);
+}
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--light);
+    color: var(--green);
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    margin: 0 auto 18px;
+}
+
+.service-card h4 {
+    color: var(--dark);
+    font-size: 20px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.service-link {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* HOW IT WORKS */
+
+.how-section { background: var(--light); }
+
+.how-card {
+    text-align: center;
+    padding: 25px 18px;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: var(--dark);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    font-weight: 800;
+    margin: 0 auto 18px;
+}
+
+.how-card h4 {
+    color: var(--dark);
+    font-size: 20px;
+}
+
+.how-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* KNOW US */
+
+.know-section { background: white; }
+
+.profile-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    text-align: center;
+    height: 100%;
+}
+
+.profile-img {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--green);
+    margin-bottom: 18px;
+}
+
+.profile-card h3 {
+    font-size: 21px;
+    color: var(--dark);
+}
+
+.profile-card h4 {
+    font-size: 19px;
+    color: var(--green);
+}
+
+.profile-card h6 {
+    color: var(--medium);
+   font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+}
+
+.profile-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* SAFETY */
+
+.safety-section { background: var(--bg); }
+
+.safety-card {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    height: 100%;
+}
+
+.safety-card i {
+    color: var(--medium);
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.safety-card h5 {
+    color: var(--dark);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.safety-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about-section { background: var(--light); }
+
+.about-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    height: 100%;
+    border: 1px solid var(--border);
+}
+
+.about-symbol {
+    color: var(--medium);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.about-box h3 {
+    color: var(--dark);
+    font-size: 24px;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* REACH US */
+
+.reach-info {
+    background: var(--dark);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    height: 100%;
+}
+
+.reach-info h3 { font-size: 26px; }
+
+.reach-info > p {
+    color: var(--light);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.reach-item {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.reach-item i {
+    color: var(--sage);
+    font-size: 21px;
+}
+
+.reach-item h6 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+}
+
+.reach-item p {
+    color: var(--light);
+    font-size: 13px;
+}
+
+.map-container {
+    height: 100%;
+    min-height: 350px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    border: 0;
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--dark);
+    color: white;
+    padding: 40px 5% 15px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.footer p {
+    color: var(--light);
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--light);
+    font-size: 13px;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--light);
+    color: var(--dark);
+    display: grid;
+    place-items: center;
+}
+
+.footer-bottom {
+    border-top: 1px solid #426B5A;
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+/* MODALS */
+
+.avora-modal {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.avora-modal .modal-header {
+    background: var(--dark);
+    color: white;
+    padding: 20px;
+}
+
+.avora-modal .modal-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.avora-modal .modal-body { padding: 25px; }
+
+.modal-subtitle {
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+.avora-modal label {
+    font-size: 13px;
+    color: var(--dark);
+    font-weight: 700;
+    margin: 14px 0 7px;
+}
+
+.avora-modal .form-control {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.avora-modal .form-control:focus {
+    border-color: var(--medium);
+    box-shadow: 0 0 0 3px rgba(57,118,91,.12);
+}
+
+.modal-submit-btn {
+    width: 100%;
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px;
+    margin-top: 22px;
+    font-weight: 700;
+}
+
+.modal-submit-btn:hover {
+    background: var(--medium);
+}
+
+.modal-bottom-text {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.modal-bottom-text a {
+    color: var(--green);
+    font-weight: 800;
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+    .menu-toggle { display: block; }
+
+    .avora-navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links, .auth-buttons {
+        display: none;
+        width: 100%;
+    }
+
+    .nav-links.show {
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .auth-buttons.show { display: flex; }
+}
+
+@media(max-width: 767px) {
+    .avora-slide {
+        height: 650px;
+        align-items: flex-start;
+    }
+
+    .avora-content {
+        width: 100%;
+        padding: 30px 25px 280px;
+    }
+
+    .avora-image {
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        height: 260px;
+        border: none;
+        border-top: 8px solid var(--sage);
+        border-radius: 45% 45% 0 0;
+    }
+
+    .avora-content h1 { font-size: 32px; }
+
+    .section { padding: 50px 5%; }
+    .section-heading h2 { font-size: 29px; }
+    .map-container { min-height: 280px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="avora-navbar">
+    <a href="index.html" class="brand">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        <div>
+            <h2>AVORA</h2>
+            <small>CARE • SHARE • GROW</small>
+        </div>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#reach-us">Reach Us</a>
+    </div>
+
+    <div class="auth-buttons" id="authButtons">
+        <button class="login-btn" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+        <button class="signup-btn" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+</nav>
+
+
+<!-- IMAGE ONLY CAROUSEL -->
+
+<section id="home">
+
+    <div id="avoraCarousel"
+         class="carousel slide carousel-fade"
+         data-bs-ride="carousel"
+         data-bs-interval="5000">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="pics/crousal 1st.png"
+                     class="d-block w-100"
+                     alt="Medicine donation">
+            </div>
+
+            <div class="carousel-item">
+                <img src="pics/crousal 2nd.png"
+                     class="d-block w-100"
+                     alt="Medical equipment">
+            </div>
+
+            <div class="carousel-item">
+                <img src="pics/crousal 3rd.png"
+                     class="d-block w-100"
+                     alt="NGO support">
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#avoraCarousel"
+                data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#avoraCarousel"
+                data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+</section>
+
+<!-- OUR SERVICES -->
+
+<section class="section services-section" id="services">
+    <div class="section-heading">
+        <span class="section-tag">WHAT WE DO</span>
+        <h2>Our Services</h2>
+        <div class="heading-line"></div>
+        <p>Making healthcare resources accessible through care and compassion.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4" id="medicines">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-capsules"></i></div>
+                <h4>Medicine Support</h4>
+                <p>Connect eligible unused, unopened and unexpired medicines with authorized healthcare partners.</p>
+                <a href="#" class="service-link">Explore Medicines →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4" id="equipment">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-wheelchair"></i></div>
+                <h4>Medical Equipment</h4>
+                <p>Help reusable medical equipment reach people who need support.</p>
+                <a href="#" class="service-link">Explore Equipment →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4" id="ngos">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                <h4>NGO Connections</h4>
+                <p>Connect donors and NGO partners to build a supportive healthcare community.</p>
+                <a href="#" class="service-link">Explore NGOs →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section how-section">
+    <div class="section-heading">
+        <h2>How AVORA Works</h2>
+        <div class="heading-line"></div>
+        <p>Three simple steps towards responsible sharing.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="how-card">
+                <div class="step-number">01</div>
+                <h4>List Your Resources</h4>
+                <p>Donors can list eligible medical equipment and submit medicine details for authorized partner assessment.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="how-card">
+                <div class="step-number">02</div>
+                <h4>Connect With Partners</h4>
+                <p>Connect with verified NGOs and appropriate healthcare partners through the platform.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="how-card">
+                <div class="step-number">03</div>
+                <h4>Make A Difference</h4>
+                <p>Help useful resources reach people and communities who need support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KNOW US -->
+
+<section class="section know-section" id="know-us">
+    <div class="section-heading">
+        <span class="section-tag">THE PEOPLE BEHIND AVORA</span>
+        <h2>Know Us</h2>
+        <div class="heading-line"></div>
+        <p>Meet the people who guide and build our vision.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-5">
+            <div class="profile-card">
+                <img src="pics/sirpic.jpeg" class="profile-img" alt="Mentor">
+                <h3>Under the Guidance of</h3>
+                <h4>Mr. Rajesh K. Bansal</h4>
+                <h6>Mentor</h6>
+                <p><b>Institute:</b> Bangalore Computer Education</p>
+                <p>We sincerely express our gratitude to our mentor for his constant guidance, encouragement and valuable support throughout the development of this project.</p>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="profile-card">
+                <img src="pics/aishpic.jpeg" class="profile-img" alt="Developer">
+                <h3>Meet the Developer</h3>
+                <h4>Aishmeet Kaur</h4>
+                <h6>B.Tech CSE Student</h6>
+                <p><b>Institute:</b> Yadavindra College of Engg., Guru Kashi Campus (Punjabi University Patiala)</p>
+                <p>I designed and developed this platform to connect donors, NGOs and needy people, making medical resource sharing simple and meaningful.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SAFETY -->
+
+<section class="section safety-section">
+    <div class="section-heading">
+        <h2>Share Responsibly</h2>
+        <div class="heading-line"></div>
+        <p>Safety and responsible handling always come first.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="safety-card">
+                <i class="fa-solid fa-box-open"></i>
+                <h5>Unopened Medicines</h5>
+                <p>Medicine submissions must be sealed, unopened and in their original packaging.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="safety-card">
+                <i class="fa-solid fa-calendar-xmark"></i>
+                <h5>Check Expiry Dates</h5>
+                <p>Expired medicines are never accepted for donation or redistribution.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="safety-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h5>Authorized Verification</h5>
+                <p>Medicines require assessment and handling by authorized healthcare partners.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about-section" id="about">
+    <div class="section-heading">
+        <h2>About AVORA</h2>
+        <div class="heading-line"></div>
+        <p>Care begins when we learn to share.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="about-box">
+                <div class="about-symbol"><i class="fa-solid fa-heart-circle-check"></i></div>
+                <h3>Our Mission</h3>
+                <p>AVORA is a platform designed to reduce the wastage of unused medical resources by connecting donors, NGOs and people who need assistance.</p>
+                <p>Our aim is to encourage responsible sharing of reusable medical equipment and connect eligible medicine donations with authorized healthcare partners.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="about-box">
+                <div class="about-symbol"><i class="fa-solid fa-seedling"></i></div>
+                <h3>Our Vision</h3>
+                <p>We envision a community where useful resources do not go to waste and people can support one another through a responsible sharing network.</p>
+                <p>Through technology, awareness and collaboration, AVORA hopes to make healthcare resource sharing more accessible and meaningful.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REACH US -->
+
+<section class="section" id="reach-us">
+    <div class="section-heading">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2>Reach Us</h2>
+        <div class="heading-line"></div>
+        <p>We would love to hear from you. Connect with AVORA.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="reach-info">
+                <h3>Let's Connect!</h3>
+                <p>Have questions, suggestions or want to become a part of AVORA? Reach out to us.</p>
+
+                <div class="reach-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div><h6>Location</h6><p>Ludhiana, Punjab, India</p></div>
+                </div>
+
+                <div class="reach-item">
+                    <i class="fas fa-envelope"></i>
+                    <div><h6>Email</h6><p>avora@gmail.com</p></div>
+                </div>
+
+                <div class="reach-item">
+                    <i class="fas fa-heart"></i>
+                    <div><h6>Our Purpose</h6><p>Sharing care, spreading hope.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="map-container">
+                <iframe src="https://maps.google.com/maps?q=Ludhiana%2C%20Punjab%2C%20India&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer" id="contact">
+    <h2 class="footer-brand">AVORA</h2>
+    <p>CARE • SHARE • GROW</p>
+    <p>Connecting resources with people who need support.</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#reach-us">Reach Us</a>
+    </div>
+
+    <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 AVORA. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- SIGNUP MODAL -->
+
+
+<div class="modal fade" id="signupModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content avora-modal">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <span class="modal-heading-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </span>
+                    Create Your Account
+                </h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="modal-subtitle">
+                    Join AVORA and become a part of something meaningful.
+                </p>
+
+                <form id="signupForm">
+
+                    <div class="modal-field">
+                         <i class="fa-solid fa-envelope"></i>
+                        <label>Email Address</label>
+                        <div class="modal-input">
+                           
+                            <input type="email" id="txtEmail" class="form-control"
+                                placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-field">
+                         <i class="fa-solid fa-lock"></i>
+                        <label>Password</label>
+                        <div class="modal-input">
+                           
+                            <input type="password" id="txtPwd" class="form-control"
+                                placeholder="Create a password" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-field">
+                         <i class="fa-solid fa-user-tag"></i>
+                        <label>Choose User Type</label>
+                        <div class="modal-input">
+                           
+                            <select id="utype" class="form-control" required>
+                                <option value="">Select User Type</option>
+                                <option value="Donor">Donor</option>
+                                <option value="Needy">Needy</option>
+                                <option value="NGO">NGO</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnSignup" class="modal-submit-btn">
+                        Create Account <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <p class="modal-bottom-text">
+                    Already have an account?
+                    <a href="#" data-bs-toggle="modal"
+                       data-bs-target="#loginModal" data-bs-dismiss="modal">
+                        Login Here
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- LOGIN MODAL -->
+
+
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content avora-modal">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <span class="modal-heading-icon">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                    </span>
+                    Welcome Back!
+                </h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="modal-subtitle">
+                    Login to continue your journey with AVORA.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="modal-field">
+                         <i class="fa-solid fa-envelope"></i>
+                        <label>Email Address</label>
+
+                        <div class="modal-input">
+                           
+                            <input type="email" id="txtEmail2" class="form-control"
+                                placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-field">
+                        <i class="fa-solid fa-lock"></i>`
+                        <label>Password</label>
+                        <div class="modal-input">
+                            
+                            <input type="password" id="txtPwd2" class="form-control"
+                                placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnLogin" class="modal-submit-btn">
+                        Login to Account <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <p class="modal-bottom-text">
+                    Don't have an account?
+                    <a href="#" data-bs-toggle="modal"
+                       data-bs-target="#signupModal" data-bs-dismiss="modal">
+                        Create Account
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// MOBILE MENU
+
+document.getElementById("menuToggle").addEventListener("click", function() {
+    document.getElementById("navLinks").classList.toggle("show");
+    document.getElementById("authButtons").classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        document.getElementById("navLinks").classList.remove("show");
+        document.getElementById("authButtons").classList.remove("show");
+    });
+});
+
+// SIGNUP
+
+$("#signupForm").submit(function(e) {
+    e.preventDefault();
+
+    $.ajax({
+        type: "GET",
+        url: "/signup-process",
+        data: {
+            txtEmail: $("#txtEmail").val(),
+            txtPwd: $("#txtPwd").val(),
+            utype: $("#utype").val()
+        },
+        success: function(response) {
+            alert(response);
+        },
+        error: function() {
+            alert("Signup failed. Please try again.");
+        }
+    });
+});
+
+// LOGIN
+
+$("#loginForm").submit(function(e) {
+    e.preventDefault();
+
+    $.ajax({
+        type: "GET",
+        url: "/login-process",
+        data: {
+            txtEmail2: $("#txtEmail2").val(),
+            txtPwd2: $("#txtPwd2").val()
+        },
+        success: function(response) {
+            alert(response);
+
+            if (response === "Donar" || response === "Donor") {
+                localStorage.setItem("activeuser", $("#txtEmail2").val());
+                location.href = "/dash-donor.html";
+            }
+            else if (response === "Needy") {
+                localStorage.setItem("activeuser", $("#txtEmail2").val());
+                location.href = "/needy-dash.html";
+            }
+            else if (response === "NGO") {
+                localStorage.setItem("activeuser", $("#txtEmail2").val());
+                location.href = "/ngo-dash.html";
+            }
+        },
+        error: function() {
+            alert("Login failed. Please try again.");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
