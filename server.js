@@ -2,7 +2,7 @@ var express = require("express");
 var path = require("path");
 require("dotenv").config();
 
-var mysql = require("mysql2");
+
 
 var app = express();
 
@@ -17,16 +17,26 @@ app.listen(2007, function () {
 
 //========================my sql========================
 
-var url = process.env.AIVEN_URL;
 
-let mysqlCon = mysql.createConnection(url);
+
+const mysql = require("mysql2");
+
+const dbUrl = process.env.AIVEN_URL;
+
+if (!dbUrl) {
+    console.error("AIVEN_URL is missing in environment variables");
+    process.exit(1);
+}
+
+const mysqlCon = mysql.createConnection(dbUrl);
 
 mysqlCon.connect(function (err) {
-    if (err == null)
+    if (err) {
+        console.error("DB connection failed:", err.message);
+    } else {
         console.log("DB connected successfully");
-    else
-        console.log("DB connection failed" + err.message);
-})
+    }
+});
 
 ///queries startt------------------
 
@@ -89,12 +99,7 @@ url = process.env.AIVEN_URL;
 
 
 
-mysqlCon.connect(function (err) {
-    if (err == null)
-        console.log("DB connected successfully");
-    else
-        console.log("DB connection failed" + err.message);
-})
+
 
 
 
