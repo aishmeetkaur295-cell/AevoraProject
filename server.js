@@ -87,7 +87,7 @@ app.use(express.urlencoded({ extended: true }));
 var fileuploader = require("express-fileupload")
 app.use(fileuploader());
 var cloudinary = require("cloudinary").v2;
-var mysql = require("mysql2");// abh shuru hota hai table
+
 
 cloudinary.config({
     cloud_name: process.env.CLOUD_NAME,
